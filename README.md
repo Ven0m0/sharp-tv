@@ -1,33 +1,51 @@
 # TiVo YouTube
 
-A remote-first, ad-free YouTube browsing and playback prototype for the Sharp AQUOS 4T-C50HM running TiVo OS 21.1368.78.
+A remote-first YouTube browsing and playback web app for the Sharp AQUOS 4T-C50HM running TiVo OS 21.1368.78.
 
-The target is the TV itself: the application is a hosted HTML5 web app launched through the built-in URL Loader. No HDMI stick, external box, or replacement remote is part of the design.
+The app runs directly in the TV's built-in Browser. The browser has been confirmed to open arbitrary URLs, play video, and load `https://www.youtube.com/tv`. URL Loader and its developer PIN are not required for the current approach.
 
-## Status
+## Current status
 
-Planning only. URL Loader is available but currently requires a developer PIN. The PIN must be obtained through TiVo/Xperi developer support; it is not assumed to be a parental-control PIN or a universal default. On-device implementation and testing are blocked until authorized URL Loader access is granted.
+The built-in Browser is a viable launch path. A hosted web app has not yet been implemented or tested. YouTube TV loading successfully establishes basic browser and video functionality, but does not prove that custom pages support every required API, codec, remote key event, or playback format.
 
-## Constraints
+## Device and constraints
 
-- Target: Sharp AQUOS 4T-C50HM, TiVo OS 21.1368.78.
-- Input: original TV remote only.
-- Runtime: embedded TV browser; exact version and capabilities must be measured on-device.
-- No external HDMI hardware.
-- No mandatory account, telemetry, analytics, or bundled UI framework.
-- Start with vanilla HTML, CSS, and JavaScript.
-- Do not depend on the official YouTube embedded player.
-- Use a replaceable provider adapter. Public Invidious instances are experimental dependencies, not guaranteed infrastructure.
+- TV: Sharp AQUOS 4T-C50HM.
+- OS: TiVo OS 21.1368.78.
+- Runtime: built-in Browser.
+- Launch: enter the hosted app's HTTPS URL in the Browser.
+- Input: original TV remote.
+- No external HDMI hardware or companion-device requirement.
+- No URL Loader PIN dependency.
+- No root, firmware modification, sideloaded binaries, or undocumented security bypasses.
+- Vanilla HTML, CSS, and JavaScript first; no framework or build system until needed.
+- Do not use the official YouTube embedded player as the primary playback path.
+- No analytics, telemetry, or ad SDKs in the app.
+
+## Confirmed on the TV
+
+- Browser opens arbitrary URLs.
+- Browser can play video.
+- `https://www.youtube.com/tv` loads.
+
+## Still unverified
+
+- Browser user agent and engine version.
+- JavaScript, Fetch, local storage, and modern syntax support.
+- Exact remote key events and Back behavior.
+- Custom-page HTML5 video codec/container support.
+- MSE, HLS, DASH, fullscreen, and seeking behavior for custom pages.
+- Persistence of browser state and convenient relaunch behavior.
 
 ## Documents
 
-- [PLAN.md](PLAN.md) — milestones, tasks, acceptance criteria, blockers.
+- [PLAN.md](PLAN.md) — milestones, tasks, acceptance criteria.
 - [ARCHITECTURE.md](ARCHITECTURE.md) — components and data flow.
 - [TEST_PLAN.md](TEST_PLAN.md) — browser, remote, playback, and resilience tests.
 - [DECISIONS.md](DECISIONS.md) — constraints and decisions.
 
-## Initial implementation approach
+## Initial implementation
 
-No build tooling is required for the first prototype. The initial client should be static HTML/CSS/JS served over HTTPS. Keep compatibility conservative until the target browser has been measured.
+Host a static app over HTTPS and open its URL directly in the TV Browser. Start with a small diagnostic page before building the full interface. Keep the implementation compatible with the browser's measured capabilities.
 
-Do not put credentials in the client. Add a backend proxy only if on-device tests demonstrate a need for CORS mediation, provider failover, or stream resolution. Any proxy must restrict upstream hosts and must not become an open proxy.
+Do not put credentials or API secrets in client code. Add a backend only if testing demonstrates a need for CORS mediation, provider failover, or stream resolution. Any proxy must restrict upstream hosts and must not become an open proxy.

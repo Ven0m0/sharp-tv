@@ -1,22 +1,27 @@
 # Architecture
 
-## Proposed shape
+## Runtime and launch
 
 ```text
 TV remote
    |
    v
-TiVo OS embedded browser
+TiVo OS built-in Browser
    |
+   | opens hosted HTTPS URL
    v
 Static HTML/CSS/JS application
    |
    +--> UI state + spatial navigation
    |
-   +--> Provider adapter ----> Invidious-compatible API
+   +--> Provider adapter ----> YouTube-compatible API
    |
    +--> HTMLVideoElement <---- selected media stream URL
 ```
+
+The built-in Browser is confirmed to open arbitrary URLs and play video. `https://www.youtube.com/tv` also loads. The app should therefore be hosted as a normal HTTPS website and opened directly in the Browser. URL Loader and its developer PIN are not required.
+
+A successful YouTube TV page does not guarantee that arbitrary custom-page streams, APIs, codecs, or remote events work. Validate those separately.
 
 An optional backend may be introduced if the TV browser cannot call the provider API or media host directly. It is not part of the initial design.
 
@@ -75,7 +80,7 @@ Likely operations:
 
 Verify exact response fields and endpoint behavior against the selected instance. Public instances can be rate-limited, unavailable, or modified. Keep the base URL configurable and avoid baking instance-specific assumptions into UI code.
 
-Do not assume every returned stream is compatible with the TV. Filter candidates using capabilities measured during M1. Prefer progressive MP4 where it works reliably. Use adaptive formats only after verifying the required browser APIs and playback path.
+Do not assume every returned stream is compatible with the TV. Filter candidates using capabilities measured during browser tests. Prefer progressive MP4 where it works reliably. Use adaptive formats only after verifying the required browser APIs and playback path.
 
 ## Playback
 
@@ -88,11 +93,11 @@ At startup, record:
 - presence of `requestFullscreen` or vendor-specific fullscreen methods
 - media error codes and playback events during tests
 
-Do not infer codec support from the browser's Chromium lineage alone. The TV's hardware decoder and firmware determine practical playback support.
+Do not infer codec support from the browser's Chromium lineage or from YouTube TV playback alone. The TV's hardware decoder, firmware, and media pipeline determine practical support.
 
 ## Remote navigation
 
-Treat the remote as the primary input device. Normalize available key events into logical actions:
+Treat the original remote as the primary input device. Normalize available key events into logical actions:
 
 | Logical action | Candidate keys |
 |---|---|
@@ -102,7 +107,7 @@ Treat the remote as the primary input device. Normalize available key events int
 | Play/Pause | MediaPlayPause / Space, if delivered |
 | Seek | Left/Right while player controls are active |
 
-Capture exact key values on the TV. Do not assume the browser exposes every remote button.
+Capture exact key values on the TV. Do not assume the browser exposes every remote button or that Back is delivered to the page.
 
 Use a predictable focus model:
 - Every interactive element has a stable focus identity.
@@ -115,6 +120,8 @@ Use a predictable focus model:
 ## Hosting
 
 Host the static app on an HTTPS origin. A static host is sufficient for the first version. Keep environment-specific configuration in a small runtime config file or settings view.
+
+The user opens the production URL directly in the built-in Browser. Determine whether bookmarks, start-page shortcuts, or browser history provide a convenient relaunch path; do not assume any of these features exist.
 
 Only add a backend when a verified requirement demands it, such as CORS mediation, provider failover, or URL resolution. If added, use strict upstream allowlisting, request timeouts, response-size limits, and no open-proxy behavior.
 
