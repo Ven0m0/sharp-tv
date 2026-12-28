@@ -8,6 +8,10 @@ The app runs directly in the TV's built-in Browser. The browser has been confirm
 
 The built-in Browser is a viable launch path. A hosted web app has not yet been implemented or tested. YouTube TV loading successfully establishes basic browser and video functionality, but does not prove that custom pages support every required API, codec, remote key event, or playback format.
 
+## Diagnostic page
+
+`https://ven0m0.github.io/sharp-tv/diag/` (source in `diag/`, plain ES5, served by GitHub Pages from `main`). Open it in the TV Browser, press each remote key, run Load MP4 and Load WebM (seek with -10 s / +10 s), press Probe provider (`?inv=host` overrides the Invidious host), then photograph the Summary panel and key log. Record results in the Results table of [TEST_PLAN.md](TEST_PLAN.md).
+
 ## Device and constraints
 
 - TV: Sharp AQUOS 4T-C50HM.

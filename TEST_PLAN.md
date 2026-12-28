@@ -96,3 +96,20 @@ Use legally distributable, non-DRM test media. Do not use YouTube as the first c
 ## Test evidence
 
 For each failure, capture the test page output, browser user agent, event log, media error code, request URL (redact tokens), and exact reproduction steps.
+
+## Results
+
+Fill from the photo of `https://ven0m0.github.io/sharp-tv/diag/` run on the TV (date, network, UA recorded below).
+
+| Area | Result |
+| --- | --- |
+| User agent / viewport | |
+| Language and API probes (lang, api, css) | |
+| Remote keys (key/code/kc per button, Back, Enter, media keys) | |
+| Back with and without pushState history | |
+| Focus ring visible, arrow navigation | |
+| Codec support (cap lines) | |
+| MP4 H.264 play / first-play ms / seek ms | |
+| WebM VP9 play / first-play ms / seek ms | |
+| Fullscreen | |
+| Provider probe (status, ms) | |

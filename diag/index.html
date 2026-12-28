@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharp TV diagnostic</title>
+<style>
+html, body { margin: 0; background: #000; color: #eee; font-family: sans-serif; font-size: 22px; }
+body { padding: 16px 24px; }
+h2 { font-size: 24px; margin: 20px 0 8px; color: #8cf; }
+pre { font-family: monospace; font-size: 20px; margin: 0; white-space: pre-wrap; word-wrap: break-word; }
+#summary { -webkit-column-count: 2; column-count: 2; -webkit-column-gap: 24px; column-gap: 24px; border: 2px solid #468; padding: 8px; }
+.log { min-height: 3em; color: #fd6; }
+button { font-size: 22px; padding: 10px 18px; margin: 4px 6px 4px 0; background: #234; color: #fff; border: 2px solid #468; }
+button:focus { outline: 6px solid #ff0; background: #357; }
+video { width: 640px; height: 360px; background: #111; display: block; margin: 8px 0; }
+</style>
+</head>
+<body>
+<h2>Summary (photograph this)</h2>
+<pre id="summary">Loading... (if this stays, diag.js did not run)</pre>
+
+<h2>Keys: arrows move focus, Enter activates</h2>
+<pre id="klog" class="log"></pre>
+<div>
+  <button data-nav id="b-push">pushState</button>
+  <button data-nav id="b-probe">Probe provider</button>
+</div>
+
+<h2>Playback</h2>
+<video id="v" playsinline></video>
+<div>
+  <button data-nav id="b-mp4">Load MP4</button>
+  <button data-nav id="b-webm">Load WebM</button>
+  <button data-nav id="b-pp">Play/Pause</button>
+  <button data-nav id="b-back">-10 s</button>
+  <button data-nav id="b-fwd">+10 s</button>
+  <button data-nav id="b-fs">Fullscreen</button>
+  <button data-nav id="b-unload">Unload</button>
+</div>
+<pre id="mlog" class="log"></pre>
+<script src="diag.js"></script>
+</body>
+</html>
